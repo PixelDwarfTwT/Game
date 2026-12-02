@@ -1,0 +1,501 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/iron_spire_ui.gd" id="1_script"]
+[ext_resource type="Theme" path="res://theme/iron_spire_theme.tres" id="2_theme"]
+[ext_resource type="Script" path="res://scripts/pixel_portrait.gd" id="3_portrait"]
+
+[node name="IronSpireUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0627, 0.0863, 0.1059, 1)
+
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 14.0
+offset_right = -18.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="RootLayout" type="VBoxContainer" parent="SafeArea"]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="HeaderPanel" type="PanelContainer" parent="SafeArea/RootLayout"]
+layout_mode = 2
+
+[node name="HeaderRow" type="HBoxContainer" parent="SafeArea/RootLayout/HeaderPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BrandLabel" type="Label" parent="SafeArea/RootLayout/HeaderPanel/HeaderRow"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.761, 0.627, 0.392, 1)
+theme_override_font_sizes/font_size = 15
+text = "◇  IRON SPIRE"
+
+[node name="BiomeStack" type="VBoxContainer" parent="SafeArea/RootLayout/HeaderPanel/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="BiomeLabel" type="Label" parent="SafeArea/RootLayout/HeaderPanel/HeaderRow/BiomeStack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.761, 0.627, 0.392, 1)
+theme_override_font_sizes/font_size = 10
+text = "FLOOR 02 / 05 · FIRE-BIASED"
+
+[node name="BiomeName" type="Label" parent="SafeArea/RootLayout/HeaderPanel/HeaderRow/BiomeStack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "Cinder Smeltery"
+
+[node name="SeedLabel" type="Label" parent="SafeArea/RootLayout/HeaderPanel/HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.77, 0.75, 0.68, 1)
+theme_override_font_sizes/font_size = 11
+text = "RUN 07  ·  SEED 4F2A"
+
+[node name="PauseButton" type="Button" parent="SafeArea/RootLayout/HeaderPanel/HeaderRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 38)
+layout_mode = 2
+text = "Ⅱ"
+tooltip_text = "Pause or resume (Esc)"
+
+[node name="MainColumns" type="HBoxContainer" parent="SafeArea/RootLayout"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="HeroPanel" type="PanelContainer" parent="SafeArea/RootLayout/MainColumns"]
+custom_minimum_size = Vector2(225, 0)
+layout_mode = 2
+
+[node name="HeroMargin" type="MarginContainer" parent="SafeArea/RootLayout/MainColumns/HeroPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 13
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 13
+theme_override_constants/margin_bottom = 12
+
+[node name="HeroStack" type="VBoxContainer" parent="SafeArea/RootLayout/MainColumns/HeroPanel/HeroMargin"]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="HeroSectionLabel" type="Label" parent="SafeArea/RootLayout/MainColumns/HeroPanel/HeroMargin/HeroStack"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.761, 0.627, 0.392, 1)
+theme_override_font_sizes/font_size = 10
+text = "WAYFARER"
+
+[node name="IdentityRow" type="HBoxContainer" parent="SafeArea/RootLayout/MainColumns/HeroPanel/HeroMargin/HeroStack"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Portrait" type="ColorRect" parent="SafeArea/RootLayout/MainColumns/HeroPanel/HeroMargin/HeroStack/IdentityRow"]
+custom_minimum_size = Vector2(62, 70)
+layout_mode = 2
+color = Color(0.18, 0.23, 0.24, 1)
+script = ExtResource("3_portrait")
+
+[node name="IdentityStack" type="VBoxContainer" parent="SafeArea/RootLayout/MainColumns/HeroPanel/HeroMargin/HeroStack/IdentityRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 3
+
+[node name="HeroName" type="Label" parent="SafeArea/RootLayout/MainColumns/HeroPanel/HeroMargin/HeroStack/IdentityRow/IdentityStack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Ash Vale"
+
+[node name="ClassLabel" type="Label" parent="SafeArea/RootLayout/MainColumns/HeroPanel/HeroMargin/HeroStack/IdentityRow/IdentityStack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.412, 0.776, 0.761, 1)
+theme_override_font_sizes/font_size = 10
+text = "RANGER · STORMSTRIDER"
+
+[node name="LevelLabel" type="Label" parent="SafeArea/RootLayout/MainColumns/HeroPanel/HeroMargin/HeroStack/IdentityRow/IdentityStack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.62, 0.57, 1)
+theme_override_font_sizes/font_size = 10
+text = "LEVEL 04"
+
+[node name="HPLabel" type="Label" parent="SafeArea/RootLayout/MainColumns/HeroPanel/HeroMargin/HeroStack"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "VITALITY   78 / 105"
+
+[node name="HPBar" type="ProgressBar" parent="SafeArea/RootLayout/MainColumns/HeroPanel/HeroMargin/HeroStack"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 9)
+layout_mode = 2
+show_percentage = false
+value = 74.0
+
+[node name="MPLabel" type="Label" parent="SafeArea/RootLayout/MainColumns/HeroPanel/HeroMargin/HeroStack"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "FOCUS   34 / 75"
+
+[node name="MPBar" type="ProgressBar" parent="SafeArea/RootLayout/MainColumns/HeroPanel/HeroMargin/HeroStack"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 9)
+layout_mode = 2
+show_percentage = false
+value = 45.0
+
+[node name="StatsLabel" type="Label" parent="SafeArea/RootLayout/MainColumns/HeroPanel/HeroMargin/HeroStack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.81, 0.79, 0.72, 1)
+theme_override_font_sizes/font_size = 11
+text = "ATK 21     DEF 07\nCRIT 22%   COMBO +30%"
+
+[node name="XPLabel" type="Label" parent="SafeArea/RootLayout/MainColumns/HeroPanel/HeroMargin/HeroStack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.73, 0.69, 0.59, 1)
+theme_override_font_sizes/font_size = 10
+text = "EXPERIENCE  3,480 / 4,200"
+
+[node name="XPBar" type="ProgressBar" parent="SafeArea/RootLayout/MainColumns/HeroPanel/HeroMargin/HeroStack"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 7)
+layout_mode = 2
+show_percentage = false
+value = 83.0
+
+[node name="EquipmentLabel" type="Label" parent="SafeArea/RootLayout/MainColumns/HeroPanel/HeroMargin/HeroStack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.77, 0.75, 0.68, 1)
+theme_override_font_sizes/font_size = 10
+text = "WEAPON  Hunter's Shortbow\nARMOR  Worn Fieldcoat"
+autowrap_mode = 3
+
+[node name="EffectLabel" type="Label" parent="SafeArea/RootLayout/MainColumns/HeroPanel/HeroMargin/HeroStack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.878, 0.733, 0.451, 1)
+theme_override_font_sizes/font_size = 10
+text = "ϟ  STATIC CHARGE · next storm skill +1 chain"
+autowrap_mode = 3
+
+[node name="WorldPanel" type="PanelContainer" parent="SafeArea/RootLayout/MainColumns"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.0
+
+[node name="WorldMargin" type="MarginContainer" parent="SafeArea/RootLayout/MainColumns/WorldPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 11
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 11
+
+[node name="WorldStack" type="VBoxContainer" parent="SafeArea/RootLayout/MainColumns/WorldPanel/WorldMargin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="WorldHeader" type="HBoxContainer" parent="SafeArea/RootLayout/MainColumns/WorldPanel/WorldMargin/WorldStack"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="WorldTitleStack" type="VBoxContainer" parent="SafeArea/RootLayout/MainColumns/WorldPanel/WorldMargin/WorldStack/WorldHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="WorldTitle" type="Label" parent="SafeArea/RootLayout/MainColumns/WorldPanel/WorldMargin/WorldStack/WorldHeader/WorldTitleStack"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "The Foundry Depths"
+
+[node name="WorldSubtitle" type="Label" parent="SafeArea/RootLayout/MainColumns/WorldPanel/WorldMargin/WorldStack/WorldHeader/WorldTitleStack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.62, 0.57, 1)
+theme_override_font_sizes/font_size = 10
+text = "Molten slag channels superheat the iron walkways."
+autowrap_mode = 3
+
+[node name="RoomCountLabel" type="Label" parent="SafeArea/RootLayout/MainColumns/WorldPanel/WorldMargin/WorldStack/WorldHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.761, 0.627, 0.392, 1)
+theme_override_font_sizes/font_size = 10
+text = "12 / 31 ROOMS"
+
+[node name="MapStage" type="PanelContainer" parent="SafeArea/RootLayout/MainColumns/WorldPanel/WorldMargin/WorldStack"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MapCenter" type="CenterContainer" parent="SafeArea/RootLayout/MainColumns/WorldPanel/WorldMargin/WorldStack/MapStage"]
+layout_mode = 2
+
+[node name="MapGrid" type="GridContainer" parent="SafeArea/RootLayout/MainColumns/WorldPanel/WorldMargin/WorldStack/MapStage/MapCenter"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+columns = 7
+
+[node name="MapLegend" type="Label" parent="SafeArea/RootLayout/MainColumns/WorldPanel/WorldMargin/WorldStack"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.62, 0.57, 1)
+theme_override_font_sizes/font_size = 9
+text = "▲ You   E Threat   ◆ Cache   ! Hazard   ⇧ Stairs"
+horizontal_alignment = 1
+
+[node name="NearbyLabel" type="Label" parent="SafeArea/RootLayout/MainColumns/WorldPanel/WorldMargin/WorldStack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.77, 0.75, 0.68, 1)
+theme_override_font_sizes/font_size = 10
+text = "NEARBY  Magma Vent flickers in the eastern passage."
+autowrap_mode = 3
+
+[node name="EventPanel" type="PanelContainer" parent="SafeArea/RootLayout/MainColumns"]
+custom_minimum_size = Vector2(224, 0)
+layout_mode = 2
+
+[node name="EventMargin" type="MarginContainer" parent="SafeArea/RootLayout/MainColumns/EventPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="EventStack" type="VBoxContainer" parent="SafeArea/RootLayout/MainColumns/EventPanel/EventMargin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ThreatHeading" type="Label" parent="SafeArea/RootLayout/MainColumns/EventPanel/EventMargin/EventStack"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.761, 0.627, 0.392, 1)
+theme_override_font_sizes/font_size = 10
+text = "SIGNALS & THREATS"
+
+[node name="ThreatLabel" type="Label" parent="SafeArea/RootLayout/MainColumns/EventPanel/EventMargin/EventStack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.878, 0.353, 0.29, 1)
+theme_override_font_sizes/font_size = 13
+text = "CINDER SENTINEL · DANGER"
+autowrap_mode = 3
+
+[node name="ThreatIntent" type="Label" parent="SafeArea/RootLayout/MainColumns/EventPanel/EventMargin/EventStack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.81, 0.79, 0.72, 1)
+theme_override_font_sizes/font_size = 10
+text = "It is drawing heat into its hammer."
+autowrap_mode = 3
+
+[node name="EnemyHPBar" type="ProgressBar" parent="SafeArea/RootLayout/MainColumns/EventPanel/EventMargin/EventStack"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 7)
+layout_mode = 2
+show_percentage = false
+value = 63.0
+
+[node name="RecentHeading" type="Label" parent="SafeArea/RootLayout/MainColumns/EventPanel/EventMargin/EventStack"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.761, 0.627, 0.392, 1)
+theme_override_font_sizes/font_size = 10
+text = "RECENT EVENTS"
+
+[node name="EventList" type="VBoxContainer" parent="SafeArea/RootLayout/MainColumns/EventPanel/EventMargin/EventStack"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 7
+
+[node name="GoldLabel" type="Label" parent="SafeArea/RootLayout/MainColumns/EventPanel/EventMargin/EventStack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.878, 0.733, 0.451, 1)
+theme_override_font_sizes/font_size = 11
+text = "CARRIED GOLD   284 G"
+
+[node name="ActionDock" type="PanelContainer" parent="SafeArea/RootLayout"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="DockMargin" type="MarginContainer" parent="SafeArea/RootLayout/ActionDock"]
+layout_mode = 2
+theme_override_constants/margin_left = 9
+theme_override_constants/margin_top = 7
+theme_override_constants/margin_right = 9
+theme_override_constants/margin_bottom = 7
+
+[node name="DockRow" type="HBoxContainer" parent="SafeArea/RootLayout/ActionDock/DockMargin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ExploreButton" type="Button" parent="SafeArea/RootLayout/ActionDock/DockMargin/DockRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Explore  [1]"
+
+[node name="CombatButton" type="Button" parent="SafeArea/RootLayout/ActionDock/DockMargin/DockRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Combat  [2]"
+
+[node name="PackButton" type="Button" parent="SafeArea/RootLayout/ActionDock/DockMargin/DockRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Pack  [I]"
+
+[node name="PathButton" type="Button" parent="SafeArea/RootLayout/ActionDock/DockMargin/DockRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Class Path  [P]"
+
+[node name="DockSpacer" type="Control" parent="SafeArea/RootLayout/ActionDock/DockMargin/DockRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MoveButton" type="Button" parent="SafeArea/RootLayout/ActionDock/DockMargin/DockRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Move  [WASD]"
+
+[node name="InteractButton" type="Button" parent="SafeArea/RootLayout/ActionDock/DockMargin/DockRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Interact  [Enter]"
+
+[node name="FooterLabel" type="Label" parent="SafeArea/RootLayout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.49, 0.53, 0.52, 1)
+theme_override_font_sizes/font_size = 9
+text = "GODOT UI PREVIEW  ·  sample state only  ·  WASD Move  ·  Enter Interact  ·  Esc Pause / Close"
+horizontal_alignment = 1
+
+[node name="OverlayLayer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Dimmer" type="ColorRect" parent="OverlayLayer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.02, 0.03, 0.035, 0.8)
+
+[node name="OverlayCenter" type="CenterContainer" parent="OverlayLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="OverlayPanel" type="PanelContainer" parent="OverlayLayer/OverlayCenter"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(760, 440)
+layout_mode = 2
+
+[node name="OverlayMargin" type="MarginContainer" parent="OverlayLayer/OverlayCenter/OverlayPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 19
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 19
+
+[node name="OverlayStack" type="VBoxContainer" parent="OverlayLayer/OverlayCenter/OverlayPanel/OverlayMargin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="OverlayHeader" type="HBoxContainer" parent="OverlayLayer/OverlayCenter/OverlayPanel/OverlayMargin/OverlayStack"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="OverlayTitleStack" type="VBoxContainer" parent="OverlayLayer/OverlayCenter/OverlayPanel/OverlayMargin/OverlayStack/OverlayHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="OverlayEyebrow" type="Label" parent="OverlayLayer/OverlayCenter/OverlayPanel/OverlayMargin/OverlayStack/OverlayHeader/OverlayTitleStack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.761, 0.627, 0.392, 1)
+theme_override_font_sizes/font_size = 10
+text = "FIELD ACTION"
+
+[node name="OverlayTitle" type="Label" parent="OverlayLayer/OverlayCenter/OverlayPanel/OverlayMargin/OverlayStack/OverlayHeader/OverlayTitleStack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "The furnace stirs"
+
+[node name="OverlaySubtitle" type="Label" parent="OverlayLayer/OverlayCenter/OverlayPanel/OverlayMargin/OverlayStack/OverlayHeader/OverlayTitleStack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.62, 0.57, 1)
+theme_override_font_sizes/font_size = 11
+text = "Read the tell. Choose your response."
+
+[node name="OverlayClose" type="Button" parent="OverlayLayer/OverlayCenter/OverlayPanel/OverlayMargin/OverlayStack/OverlayHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
+text = "×"
+tooltip_text = "Close panel (Esc)"
+
+[node name="OverlayBody" type="VBoxContainer" parent="OverlayLayer/OverlayCenter/OverlayPanel/OverlayMargin/OverlayStack"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 9

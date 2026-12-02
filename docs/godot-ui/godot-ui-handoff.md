@@ -1,19 +1,22 @@
 # Iron Spire 2D UI — Godot Handoff
 
-Companion mockup: [iron-spire-ui-mockup.html](iron-spire-ui-mockup.html)  
+Native Godot preview: [godot_ui project](../../godot_ui/README.md)  
+Optional visual reference: [iron-spire-ui-mockup.html](iron-spire-ui-mockup.html)  
 Design brief: [approved design direction](../superpowers/specs/2026-12-02-godot-2d-ui-design.md)
 
 ## Purpose and status
 
-This is a presentation handoff for a future Godot port of Chronicles of the
-Iron Spire. The mockup is a self-contained HTML preview with clickable
-exploration, combat, inventory, and class-path states. Its pixel-art silhouettes,
-room arrangement, enemy, and hero values are illustrative; they are not assets
-or a live connection to the Python game.
+This handoff accompanies a small Godot-native UI preview project under
+`godot_ui/`. Its controls are saved in a `.tscn` scene, use a shared `.tres`
+theme, and use GDScript for view state and emitted intents. The optional HTML
+file is only a browser-based visual reference; Godot does not load it into the
+game. Silhouettes, room arrangement, enemy, and hero values are illustrative,
+not final assets or a live connection to the Python game.
 
-The current project remains a Python terminal game. No Godot project, scenes,
-art pipeline, or Python-to-Godot bridge exists yet. Keep game rules and
-progression in the core/game layer when the presentation is eventually ported.
+The current game remains a Python terminal game. The Godot preview is isolated
+and does not change Python gameplay, balance, or saves. There is no art pipeline
+or Python-to-Godot bridge. Keep game rules and progression in the game/controller
+layer when this UI is integrated into the finished game.
 
 ## Visual system
 
@@ -93,10 +96,12 @@ until the enemy acts; do not communicate intent through color alone.
 
 ### Context overlays
 
-Inventory, class paths, shrine, shop, crafting, and pause should share the same frame,
-spacing, title placement, and close/back behavior. In the class-path panel,
-show core paths as selectable from the appropriate level and prestige paths as
-locked until their requirements are met. List every unmet requirement in text.
+The native preview demonstrates inventory, class paths, and pause in one shared
+overlay style. Shrine, shop, and crafting can reuse the same frame, spacing,
+title placement, and close/back behavior when they are connected to the game.
+In the class-path panel, show core paths as selectable from the appropriate
+level and prestige paths as locked until their requirements are met. List every
+unmet requirement in text.
 
 ## Input and focus
 
@@ -113,10 +118,13 @@ Keep existing player habits where practical:
 | Pause or close overlay | Esc / controller back |
 | Combat actions | 1–5 when available, plus direct focus/controller selection |
 
-The HTML preview uses 1/2 for exploration/combat previews, I for inventory, P
-for class paths, and Esc to return to exploration. The preview controls only
-change presentation state and add explanatory events; they do not execute game
-actions.
+The Godot-native preview uses 1 for exploration and 2 for combat; while in
+combat, 1–5 emit Attack, Skills, Item, Guard, and Flee intents. I opens inventory,
+P opens class paths, and Esc pauses or closes back to exploration. WASD/arrows and
+Enter/U emit movement and interaction intents. C/Q/L/V emit crafting, quest,
+event-log, and save intents for a future host controller. These inputs only emit
+`action_requested`; they do not execute game actions. The HTML file remains an
+optional visual reference only.
 
 Every interactive control needs a visible keyboard/controller focus state and
 an accessible name. Focus order follows the screen layout, then the action
@@ -126,37 +134,35 @@ motion and avoid animation-only state changes.
 
 ## Suggested Godot scene composition
 
-Keep world rendering and interface rendering as separate responsibilities.
-One possible starting tree (adapt names to the future project):
+The native preview currently uses a full-screen `Control` root. It keeps world
+rendering and interface rendering separate. The scene tree is:
 
 ```text
-GameRoot (Node)
-├── Dungeon (Node2D)
-│   ├── TileMapLayer(s)
-│   ├── Entities
-│   └── Effects
-└── GameUI (CanvasLayer)
-    └── FullScreen (Control, full-rect anchors)
-        ├── SafeArea (MarginContainer)
-        │   └── RootLayout (VBoxContainer)
-        │       ├── Header (PanelContainer / HBoxContainer)
-        │       ├── MainColumns (HBoxContainer)
-        │       │   ├── HeroPanel (PanelContainer)
-        │       │   ├── WorldPanel (PanelContainer)
-        │       │   └── EventPanel (PanelContainer)
-        │       └── ActionDock (PanelContainer / HBoxContainer)
-        └── OverlayLayer (Control, full-rect anchors)
-            ├── CombatPanel
-            ├── ContextPanel
-            └── PausePanel
+IronSpireUI (Control, full-rect anchors)
+|-- Backdrop (ColorRect)
+|-- SafeArea (MarginContainer)
+|   |-- RootLayout (VBoxContainer)
+|       |-- HeaderPanel (PanelContainer)
+|       |-- MainColumns (HBoxContainer)
+|       |   |-- HeroPanel (PanelContainer)
+|       |   |-- WorldPanel (PanelContainer)
+|       |   |   |-- MapGrid (GridContainer; cells populated from snapshot)
+|       |   |-- EventPanel (PanelContainer)
+|       |-- ActionDock (PanelContainer)
+|       |-- FooterLabel (Label)
+|-- OverlayLayer (Control, full-rect anchors)
+    |-- Dimmer (ColorRect)
+    |-- OverlayPanel (PanelContainer)
 ```
 
-Use `Control` anchors and `Container` nodes for UI sizing. Keep combat, context,
-and pause overlays as sibling controls so they can share dimming, focus handling,
-and input rules. Use `TextureRect`/`NinePatchRect` when final frame art exists;
-use `StyleBoxFlat` during early implementation. Keep the map itself in the
-world layer or a dedicated map control that receives a read-only map snapshot.
-
+Use `Control` anchors and `Container` nodes for UI sizing. Keep the overlay layer
+separate so it can share dimming, focus handling, and input rules. Use
+`TextureRect`/`NinePatchRect` when final frame art exists; use `StyleBoxFlat`
+during early implementation. Keep the map in the world layer or a dedicated
+map control that receives a read-only map snapshot. Godot's [Control and
+container guides](https://docs.godotengine.org/en/stable/tutorials/ui/index.html)
+cover the layout model, and its [GUI skinning guide](https://docs.godotengine.org/en/stable/tutorials/ui/gui_skinning.html)
+explains shared `Theme` resources and local overrides.
 ## Presentation data contract
 
 The UI should receive a snapshot and emit player intents. It must not decide

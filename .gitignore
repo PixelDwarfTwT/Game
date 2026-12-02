@@ -3,6 +3,7 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.godot/
 .venv/
 venv/
 iron_spire_save.json
