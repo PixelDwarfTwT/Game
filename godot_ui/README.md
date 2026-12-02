@@ -33,3 +33,11 @@ presentation layer.
 
 The initial snapshot is deliberately local demo data so the interface can be
 reviewed without the Python game or a bridge process.
+
+## Pixel UI textures
+
+The stone panels, wooden action buttons and tiled map use original project
+textures in `assets/ui/`. They were generated from the source script with
+`python tools/generate_ui_textures.py` and use nearest-neighbor filtering. The
+provenance register is in `../docs/godot-ui/asset-register.csv`. The provided
+top-down roguelike image informed the style only; no artwork was copied.

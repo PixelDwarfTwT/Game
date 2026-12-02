@@ -34,9 +34,9 @@ The target presentation is 1280x720. Use anchors and containers rather than fixe
 
 - Mood: worn, dangerous, mechanical, and quietly arcane.
 - World art: top-down pixel-art tiles with iron framing, rust, furnace glow, frost haze, shadow shapes, and arc conduits. Use the five existing biome names and favored elements as the visual theme source.
-- Palette: deep iron charcoal #10161B, raised slate #202A30, oxidized rust #8B4D36, aged brass #C2A067, readable parchment #E9E0D0, arc teal #69C6C2, and danger red #D75A4A.
+- Palette: midnight backdrop #131120, inset slate #22263A, blue-gray stone #7E8BA7 with pale bevels #C5CFE0, worn wood #AC815E, brass #C2A067, parchment #EFE7D8, focus blue #63B5D8, and health/danger red #D94D49.
 - Type: compact, highly legible sans-serif for stats and controls; restrained display text for floor names and major enemy titles. Keep labels readable at 720p and support UI scaling.
-- Panels: dark opaque surfaces with thin brass/rust borders, squared or lightly clipped corners, clear separators, and small controlled glows for focus and important actions. Avoid glass effects and large gradients that obscure the map.
+- Panels: use original nine-slice blue-gray pixel-stone frames around dark inset surfaces; use a wood-grain button texture for actions and square pixel tiles for the map. Keep corners hard, borders layered, and focus states bright. The supplied roguelike image is a style reference only; do not reuse its characters, title, or asset pixels.
 - Hierarchy: the player and current room remain the focal point. Enemy intent uses danger color plus text/icon, never color alone. Primary actions have stronger contrast and larger targets than secondary information.
 
 ## Navigation and states

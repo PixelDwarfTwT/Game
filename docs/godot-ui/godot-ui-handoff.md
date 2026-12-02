@@ -22,20 +22,24 @@ layer when this UI is integrated into the finished game.
 
 | Token | Value | Use |
 | --- | --- | --- |
-| Iron shadow | `#10161B` | Main backdrop, deep panel wells |
-| Raised slate | `#202A30` | Panels and interactive surfaces |
-| Oxidized rust | `#8B4D36` | Warm frames, warning surfaces |
-| Aged brass | `#C2A067` | Frames, headings, selected navigation |
-| Parchment | `#E9E0D0` | Primary text |
-| Arc teal | `#69C6C2` | Mana, focus, arc effects |
-| Danger red | `#D75A4A` | Hostile health, hazards, urgent intent |
+| Midnight backdrop | `#131120` | Screen background and map wells |
+| Inset slate | `#22263A` | Panel interiors and deep surfaces |
+| Stone bevel | `#7E8BA7` | Nine-slice frames and room borders |
+| Pale stone | `#C5CFE0` | Frame highlights and readable details |
+| Worn wood | `#AC815E` | Action buttons and item accents |
+| Aged brass | `#C2A067` | Headings, XP, treasure and selected navigation |
+| Parchment | `#EFE7D8` | Primary text |
+| Focus blue | `#63B5D8` | Mana and focus effects |
+| Health red | `#D94D49` | HP, hostile health, hazards and urgent intent |
 
-Use hard-edged dark plates, fine metal borders, and restrained glow on active
-or dangerous elements. Keep enough open map area to read room connections.
-World tiles should use a limited pixel palette and high contrast silhouettes;
-the five floor themes already in `iron_spire/data/biomes.json` can tint ambient
-light and a few accents: white/iron, red/fire, cyan/ice, magenta/shadow, and
-yellow/lightning. Keep shared HUD colors stable as the biome palette shifts.
+The preview uses original nine-slice stone and wood textures with nearest
+filtering, square borders and a compact pixel-tile map. Keep symbols visible
+over every map cell and pair danger colors with readable labels. The supplied
+image guides the stone frame, wooden item, and red health-bar language; its
+characters, title lettering, and artwork are not copied. Keep enough open map
+area to read room connections. The five floor themes already in
+`iron_spire/data/biomes.json` can tint small accents while the shared HUD colors
+stay stable.
 
 Use a compact, legible sans-serif for stats and controls and a restrained
 display face for biome and enemy names. Choose final font resources with the

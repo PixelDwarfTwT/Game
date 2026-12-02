@@ -16,6 +16,8 @@ const MAP_ROWS: Array[String] = [
 	"????.>?",
 ]
 
+const DUNGEON_TILE_TEXTURE: Texture2D = preload("res://assets/ui/dungeon_tile.png")
+
 @onready var map_grid: GridContainer = %MapGrid
 @onready var event_list: VBoxContainer = %EventList
 @onready var overlay_panel: PanelContainer = %OverlayPanel
@@ -29,6 +31,7 @@ var _skill_picker: HBoxContainer
 
 
 func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_apply_resource_colors()
 	_connect_view_button(%ExploreButton, &"explore")
 	_connect_view_button(%CombatButton, &"combat")
@@ -64,8 +67,8 @@ func apply_snapshot(snapshot: Dictionary) -> void:
 	%HeroName.text = str(player.get("name", "Wanderer"))
 	%ClassLabel.text = "%s · %s" % [str(player.get("role", "Hero")).to_upper(), str(player.get("path_name", "Unsworn")).to_upper()]
 	%LevelLabel.text = "LEVEL %02d" % int(player.get("level", 1))
-	_update_bar(%HPBar, %HPLabel, "VITALITY", int(player.get("hp", 1)), int(player.get("max_hp", 1)))
-	_update_bar(%MPBar, %MPLabel, "FOCUS", int(player.get("mp", 0)), int(player.get("max_mp", 1)))
+	_update_bar(%HPBar, %HPLabel, "♥ VITALITY", int(player.get("hp", 1)), int(player.get("max_hp", 1)))
+	_update_bar(%MPBar, %MPLabel, "✦ FOCUS", int(player.get("mp", 0)), int(player.get("max_mp", 1)))
 	%StatsLabel.text = "ATK %02d     DEF %02d\nCRIT %d%%   COMBO +%d%%" % [
 		int(player.get("atk", 0)),
 		int(player.get("defense", 0)),
@@ -76,9 +79,9 @@ func apply_snapshot(snapshot: Dictionary) -> void:
 	%XPLabel.text = "EXPERIENCE  %s / %s" % [_number(int(player.get("xp", 0))), _number(xp_to_next)]
 	%XPBar.max_value = xp_to_next
 	%XPBar.value = clampi(int(player.get("xp", 0)), 0, xp_to_next)
-	%EquipmentLabel.text = "WEAPON  %s\nARMOR  %s" % [str(player.get("weapon", "None")), str(player.get("armor", "None"))]
+	%EquipmentLabel.text = "⚔ WEAPON  %s\n▣ ARMOR  %s" % [str(player.get("weapon", "None")), str(player.get("armor", "None"))]
 	%EffectLabel.text = str(player.get("effect_summary", "No active effects"))
-	%GoldLabel.text = "CARRIED GOLD   %s G" % _number(int(player.get("gold", 0)))
+	%GoldLabel.text = "◉ CARRIED GOLD   %s G" % _number(int(player.get("gold", 0)))
 
 	%ThreatLabel.text = "%s · %s" % [str(enemy.get("name", "No nearby threat")).to_upper(), str(enemy.get("rank", "SCOUTED")).to_upper()]
 	%ThreatIntent.text = str(combat.get("intent_text", "The room is quiet."))
@@ -108,7 +111,8 @@ func _build_map(map_data: Dictionary) -> void:
 			continue
 		var kind := str(cell_data.get("kind", "unknown"))
 		var tile := PanelContainer.new()
-		tile.custom_minimum_size = Vector2(40, 36)
+		tile.custom_minimum_size = Vector2(42, 42)
+		tile.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		tile.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		tile.add_theme_stylebox_override("panel", _tile_style(kind))
 		var symbol := Label.new()
@@ -130,7 +134,7 @@ func _build_event_list(events: Array) -> void:
 		var message := str(event)
 		if event is Dictionary:
 			message = str(event.get("message", event))
-		event_label.text = "·  %s" % message
+		event_label.text = "▸  %s" % message
 		event_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		event_label.add_theme_font_size_override("font_size", 10)
 		event_label.add_theme_color_override("font_color", Color("#c6c1b4"))
@@ -282,41 +286,41 @@ func _toggle_skill_picker() -> void:
 	overlay_body.add_child(_skill_picker)
 
 
-func _tile_style(kind: String) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#171d1e")
-	style.border_color = Color("#242b2d")
-	match kind:
-		"floor":
-			style.bg_color = Color("#303a37")
-			style.border_color = Color("#646452")
-		"corridor":
-			style.bg_color = Color("#252d2b")
-			style.border_color = Color("#51594f")
-		"player":
-			style.bg_color = Color("#344943")
-			style.border_color = Color("#69c6c2")
-			style.set_border_width_all(2)
-		"enemy":
-			style.bg_color = Color("#52332c")
-			style.border_color = Color("#d75a4a")
-		"treasure", "stairs":
-			style.bg_color = Color("#4c422d")
-			style.border_color = Color("#c2a067")
-		"trap":
-			style.bg_color = Color("#432d28")
-			style.border_color = Color("#d75a4a")
-	style.set_border_width_all(1 if kind != "player" else 2)
+func _tile_style(kind: String) -> StyleBoxTexture:
+	var style := StyleBoxTexture.new()
+	style.texture = DUNGEON_TILE_TEXTURE
+	style.texture_margin_left = 1.0
+	style.texture_margin_top = 1.0
+	style.texture_margin_right = 1.0
+	style.texture_margin_bottom = 1.0
+	style.content_margin_left = 3.0
+	style.content_margin_top = 3.0
+	style.content_margin_right = 3.0
+	style.content_margin_bottom = 3.0
+	style.modulate_color = _tile_tint(kind)
 	return style
+
+
+func _tile_tint(kind: String) -> Color:
+	match kind:
+		"floor": return Color("#aab7ca")
+		"corridor": return Color("#8494b0")
+		"player": return Color("#8c9cb7")
+		"enemy", "trap": return Color("#c5625b")
+		"treasure", "stairs": return Color("#d6b66f")
+		"unknown": return Color("#404a64")
+		_: return Color("#74819a")
 
 
 func _tile_color(kind: String) -> Color:
 	match kind:
-		"player": return Color("#e9e0d0")
-		"enemy", "trap": return Color("#ff9b79")
-		"treasure", "stairs": return Color("#e0bb73")
-		"unknown": return Color("#424a47")
-		_: return Color("#b9ad94")
+		"player": return Color("#fff0c1")
+		"enemy", "trap": return Color("#fff0df")
+		"treasure", "stairs": return Color("#fff0b0")
+		"corridor": return Color("#e1e8f3")
+		"unknown": return Color("#b5bfd2")
+		"floor": return Color("#4e5a73")
+		_: return Color("#d3dbea")
 
 
 func _tile_symbol(kind: String) -> String:
@@ -326,22 +330,23 @@ func _tile_symbol(kind: String) -> String:
 		"treasure": return "◆"
 		"trap": return "!"
 		"stairs": return "⇧"
-		"unknown": return "·"
-		_: return "·"
+		"corridor": return "┼"
+		"floor": return "·"
+		_: return "?"
 
 
 func _apply_resource_colors() -> void:
 	var mana_fill := StyleBoxFlat.new()
-	mana_fill.bg_color = Color("#69c6c2")
-	mana_fill.border_color = Color("#69c6c2")
+	mana_fill.bg_color = Color("#63b5d8")
+	mana_fill.border_color = Color("#a1d6ed")
 	%MPBar.add_theme_stylebox_override("fill", mana_fill)
 	var xp_fill := StyleBoxFlat.new()
-	xp_fill.bg_color = Color("#c2a067")
-	xp_fill.border_color = Color("#c2a067")
+	xp_fill.bg_color = Color("#d5a84e")
+	xp_fill.border_color = Color("#f2d080")
 	%XPBar.add_theme_stylebox_override("fill", xp_fill)
 	var enemy_fill := StyleBoxFlat.new()
-	enemy_fill.bg_color = Color("#d75a4a")
-	enemy_fill.border_color = Color("#d75a4a")
+	enemy_fill.bg_color = Color("#d94d49")
+	enemy_fill.border_color = Color("#f08072")
 	%EnemyHPBar.add_theme_stylebox_override("fill", enemy_fill)
 
 

@@ -22,7 +22,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.0627, 0.0863, 0.1059, 1)
+color = Color(0.0745, 0.0667, 0.1255, 1)
 
 [node name="SafeArea" type="MarginContainer" parent="."]
 layout_mode = 1
@@ -125,7 +125,7 @@ theme_override_constants/separation = 10
 [node name="Portrait" type="ColorRect" parent="SafeArea/RootLayout/MainColumns/HeroPanel/HeroMargin/HeroStack/IdentityRow"]
 custom_minimum_size = Vector2(62, 70)
 layout_mode = 2
-color = Color(0.18, 0.23, 0.24, 1)
+color = Color(0.25, 0.27, 0.35, 1)
 script = ExtResource("3_portrait")
 
 [node name="IdentityStack" type="VBoxContainer" parent="SafeArea/RootLayout/MainColumns/HeroPanel/HeroMargin/HeroStack/IdentityRow"]
@@ -161,7 +161,7 @@ text = "VITALITY   78 / 105"
 
 [node name="HPBar" type="ProgressBar" parent="SafeArea/RootLayout/MainColumns/HeroPanel/HeroMargin/HeroStack"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 9)
+custom_minimum_size = Vector2(0, 14)
 layout_mode = 2
 show_percentage = false
 value = 74.0
@@ -173,7 +173,7 @@ text = "FOCUS   34 / 75"
 
 [node name="MPBar" type="ProgressBar" parent="SafeArea/RootLayout/MainColumns/HeroPanel/HeroMargin/HeroStack"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 9)
+custom_minimum_size = Vector2(0, 11)
 layout_mode = 2
 show_percentage = false
 value = 45.0
@@ -194,7 +194,7 @@ text = "EXPERIENCE  3,480 / 4,200"
 
 [node name="XPBar" type="ProgressBar" parent="SafeArea/RootLayout/MainColumns/HeroPanel/HeroMargin/HeroStack"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 7)
+custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
 show_percentage = false
 value = 83.0
@@ -273,15 +273,15 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_constants/h_separation = 4
-theme_override_constants/v_separation = 4
+theme_override_constants/h_separation = 3
+theme_override_constants/v_separation = 3
 columns = 7
 
 [node name="MapLegend" type="Label" parent="SafeArea/RootLayout/MainColumns/WorldPanel/WorldMargin/WorldStack"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.62, 0.62, 0.57, 1)
 theme_override_font_sizes/font_size = 9
-text = "▲ You   E Threat   ◆ Cache   ! Hazard   ⇧ Stairs"
+text = "■ Stone   ┼ Passage   · Floor   ? Fog   ▲ You   E Threat   ◆ Cache   ! Hazard   ⇧ Stairs"
 horizontal_alignment = 1
 
 [node name="NearbyLabel" type="Label" parent="SafeArea/RootLayout/MainColumns/WorldPanel/WorldMargin/WorldStack"]
@@ -331,7 +331,7 @@ autowrap_mode = 3
 
 [node name="EnemyHPBar" type="ProgressBar" parent="SafeArea/RootLayout/MainColumns/EventPanel/EventMargin/EventStack"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 7)
+custom_minimum_size = Vector2(0, 9)
 layout_mode = 2
 show_percentage = false
 value = 63.0
