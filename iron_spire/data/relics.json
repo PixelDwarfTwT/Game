@@ -1,0 +1,44 @@
+[
+  {
+    "relic_id": "blood_chalice",
+    "name": "Vampiric Chalice",
+    "description": "Heal for 12% of all attack and skill damage dealt.",
+    "lifesteal_pct": 0.12
+  },
+  {
+    "relic_id": "storm_conduit",
+    "name": "Storm Conduit",
+    "description": "Elemental Combos deal +50% extra damage and restore +8 MP.",
+    "mp_bonus": 20,
+    "combo_bonus": 0.5,
+    "combo_mp_restore": 8
+  },
+  {
+    "relic_id": "iron_heart",
+    "name": "Core of the Colossus",
+    "description": "+45 Max HP and +6 DEF.",
+    "hp_bonus": 45,
+    "def_bonus": 6
+  },
+  {
+    "relic_id": "shadow_lens",
+    "name": "Assassin's Monocle",
+    "description": "+15% Crit Chance and +8 ATK.",
+    "atk_bonus": 8,
+    "crit_bonus": 0.15
+  },
+  {
+    "relic_id": "mana_siphon",
+    "name": "Arcane Dynamo",
+    "description": "+35 Max MP and recover +12 MP after every victory.",
+    "mp_bonus": 35,
+    "mp_on_kill": 12
+  },
+  {
+    "relic_id": "warlord_crest",
+    "name": "Warlord's Crest",
+    "description": "+14 ATK and +5% Crit Chance.",
+    "atk_bonus": 14,
+    "crit_bonus": 0.05
+  }
+]

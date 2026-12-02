@@ -1,0 +1,505 @@
+[
+  {
+    "skill_id": "power_strike",
+    "name": "Power Strike",
+    "description": "A heavy overhead cleave dealing 160% physical damage.",
+    "mp_cost": 8,
+    "power_multiplier": 1.6,
+    "element": "PHYSICAL",
+    "cooldown": 1
+  },
+  {
+    "skill_id": "iron_wall",
+    "name": "Iron Wall",
+    "description": "Fortify your stance (+12 DEF for 3 turns).",
+    "mp_cost": 10,
+    "power_multiplier": 0.0,
+    "element": "PHYSICAL",
+    "cooldown": 3,
+    "status_effect": {
+      "name": "Fortified",
+      "duration": 3,
+      "def_modifier": 12
+    },
+    "status_chance": 1.0,
+    "self_buff": true
+  },
+  {
+    "skill_id": "fireball",
+    "name": "Fireball",
+    "description": "Hurl an orb of flame (180% Fire) with a 45% chance to Burn.",
+    "mp_cost": 12,
+    "power_multiplier": 1.8,
+    "element": "FIRE",
+    "cooldown": 1,
+    "status_effect": {
+      "name": "Burn",
+      "duration": 3,
+      "damage_per_turn": 7
+    },
+    "status_chance": 0.45
+  },
+  {
+    "skill_id": "frost_lance",
+    "name": "Frost Lance",
+    "description": "Pierce foes with ice (150% Ice) and weaken their ATK.",
+    "mp_cost": 10,
+    "power_multiplier": 1.5,
+    "element": "ICE",
+    "cooldown": 1,
+    "status_effect": {
+      "name": "Chilled",
+      "duration": 2,
+      "atk_modifier": -5
+    },
+    "status_chance": 0.6
+  },
+  {
+    "skill_id": "thunder_arc",
+    "name": "Thunder Arc",
+    "description": "Unleash a high-voltage surge (210% Lightning).",
+    "mp_cost": 18,
+    "power_multiplier": 2.1,
+    "element": "LIGHTNING",
+    "cooldown": 2
+  },
+  {
+    "skill_id": "venom_slash",
+    "name": "Venom Slash",
+    "description": "Quick poisoned cut (135% Shadow) that poisons the target.",
+    "mp_cost": 9,
+    "power_multiplier": 1.35,
+    "element": "SHADOW",
+    "cooldown": 1,
+    "status_effect": {
+      "name": "Poison",
+      "duration": 4,
+      "damage_per_turn": 6
+    },
+    "status_chance": 0.75
+  },
+  {
+    "skill_id": "shadow_step",
+    "name": "Shadow Step",
+    "description": "Sharpen focus (+7 ATK for 3 turns) and restore 15 HP.",
+    "mp_cost": 10,
+    "power_multiplier": 0.0,
+    "element": "PHYSICAL",
+    "cooldown": 3,
+    "heal_amount": 15,
+    "status_effect": {
+      "name": "Focused",
+      "duration": 3,
+      "atk_modifier": 7
+    },
+    "status_chance": 1.0,
+    "self_buff": true
+  },
+  {
+    "skill_id": "second_wind",
+    "name": "Second Wind",
+    "description": "Recover 35 HP and gain Regeneration for 3 turns.",
+    "mp_cost": 14,
+    "power_multiplier": 0.0,
+    "element": "PHYSICAL",
+    "cooldown": 4,
+    "heal_amount": 35,
+    "status_effect": {
+      "name": "Regen",
+      "duration": 3,
+      "heal_per_turn": 8
+    },
+    "status_chance": 1.0,
+    "self_buff": true
+  },
+  {
+    "skill_id": "cleaving_whirl",
+    "name": "Sundering Cleave",
+    "description": "Heavy strike (150% Physical) that cracks armor (-6 DEF for 2 turns).",
+    "mp_cost": 12,
+    "power_multiplier": 1.5,
+    "element": "PHYSICAL",
+    "cooldown": 2,
+    "status_effect": {
+      "name": "Exposed",
+      "duration": 2,
+      "def_modifier": -6
+    },
+    "status_chance": 1.0
+  },
+  {
+    "skill_id": "juggernaut_slam",
+    "name": "Juggernaut Slam",
+    "description": "Crushing blow (210% Physical) and grants +10 DEF for 2 turns.",
+    "mp_cost": 16,
+    "power_multiplier": 2.1,
+    "element": "PHYSICAL",
+    "cooldown": 3,
+    "status_effect": {
+      "name": "Bulwark",
+      "duration": 2,
+      "def_modifier": 10
+    },
+    "status_chance": 1.0,
+    "self_buff": true
+  },
+  {
+    "skill_id": "arcane_nova",
+    "name": "Arcane Nova",
+    "description": "Unstable shockwave (165% Lightning) with 65% chance to Chill.",
+    "mp_cost": 15,
+    "power_multiplier": 1.65,
+    "element": "LIGHTNING",
+    "cooldown": 2,
+    "status_effect": {
+      "name": "Chilled",
+      "duration": 2,
+      "atk_modifier": -5
+    },
+    "status_chance": 0.65
+  },
+  {
+    "skill_id": "meteor_swarm",
+    "name": "Meteor Swarm",
+    "description": "Cataclysmic firestorm (245% Fire) with guaranteed Burn.",
+    "mp_cost": 24,
+    "power_multiplier": 2.45,
+    "element": "FIRE",
+    "cooldown": 3,
+    "status_effect": {
+      "name": "Burn",
+      "duration": 3,
+      "damage_per_turn": 10
+    },
+    "status_chance": 1.0
+  },
+  {
+    "skill_id": "blade_flurry",
+    "name": "Shadow Flurry",
+    "description": "Twin shadow strikes (175% Shadow) with 75% chance to Expose.",
+    "mp_cost": 13,
+    "power_multiplier": 1.75,
+    "element": "SHADOW",
+    "cooldown": 2,
+    "status_effect": {
+      "name": "Exposed",
+      "duration": 2,
+      "def_modifier": -5
+    },
+    "status_chance": 0.75
+  },
+  {
+    "skill_id": "assassinate",
+    "name": "Eviscerate",
+    "description": "Lethal execution (230% Shadow) that poisons and restores 20 HP.",
+    "mp_cost": 18,
+    "power_multiplier": 2.3,
+    "element": "SHADOW",
+    "cooldown": 3,
+    "heal_amount": 20,
+    "status_effect": {
+      "name": "Poison",
+      "duration": 3,
+      "damage_per_turn": 9
+    },
+    "status_chance": 1.0
+  },
+  {
+    "skill_id": "radiant_smite",
+    "name": "Radiant Smite",
+    "description": "Strike with a radiant blow (170% Physical damage).",
+    "mp_cost": 11,
+    "power_multiplier": 1.7,
+    "element": "PHYSICAL",
+    "cooldown": 1
+  },
+  {
+    "skill_id": "lay_on_hands",
+    "name": "Lay on Hands",
+    "description": "Restore 50 HP with a focused healing prayer.",
+    "mp_cost": 15,
+    "power_multiplier": 0.0,
+    "element": "PHYSICAL",
+    "cooldown": 3,
+    "heal_amount": 50
+  },
+  {
+    "skill_id": "divine_aegis",
+    "name": "Divine Aegis",
+    "description": "Raise a sacred ward (+10 DEF for 3 turns).",
+    "mp_cost": 14,
+    "power_multiplier": 0.0,
+    "element": "PHYSICAL",
+    "cooldown": 3,
+    "status_effect": {"name": "Aegis", "duration": 3, "def_modifier": 10},
+    "status_chance": 1.0,
+    "self_buff": true
+  },
+  {
+    "skill_id": "hunters_mark",
+    "name": "Hunter's Mark",
+    "description": "Mark a target with a precise arrow (140% Physical) that exposes its defenses.",
+    "mp_cost": 9,
+    "power_multiplier": 1.4,
+    "element": "PHYSICAL",
+    "cooldown": 1,
+    "status_effect": {"name": "Exposed", "duration": 2, "def_modifier": -4},
+    "status_chance": 1.0
+  },
+  {
+    "skill_id": "frost_arrow",
+    "name": "Frost Arrow",
+    "description": "Pierce a foe with ice (160% Ice) and weaken its ATK.",
+    "mp_cost": 11,
+    "power_multiplier": 1.6,
+    "element": "ICE",
+    "cooldown": 1,
+    "status_effect": {"name": "Chilled", "duration": 2, "atk_modifier": -5},
+    "status_chance": 0.75
+  },
+  {
+    "skill_id": "storm_volley",
+    "name": "Storm Volley",
+    "description": "Loose a crackling volley (190% Lightning damage).",
+    "mp_cost": 18,
+    "power_multiplier": 1.9,
+    "element": "LIGHTNING",
+    "cooldown": 2
+  },
+  {
+    "skill_id": "eldritch_blast",
+    "name": "Eldritch Blast",
+    "description": "Unleash a bolt of forbidden power (175% Shadow damage).",
+    "mp_cost": 12,
+    "power_multiplier": 1.75,
+    "element": "SHADOW",
+    "cooldown": 1
+  },
+  {
+    "skill_id": "hellish_hex",
+    "name": "Hellish Hex",
+    "description": "Curse a foe with a shadow strike (145% Shadow) and lingering poison.",
+    "mp_cost": 12,
+    "power_multiplier": 1.45,
+    "element": "SHADOW",
+    "cooldown": 2,
+    "status_effect": {"name": "Poison", "duration": 3, "damage_per_turn": 6},
+    "status_chance": 0.8
+  },
+  {
+    "skill_id": "dark_pact",
+    "name": "Dark Pact",
+    "description": "Draw on your patron to restore 20 HP and gain +10 ATK for 3 turns.",
+    "mp_cost": 12,
+    "power_multiplier": 0.0,
+    "element": "SHADOW",
+    "cooldown": 3,
+    "heal_amount": 20,
+    "status_effect": {"name": "Patron's Favor", "duration": 3, "atk_modifier": 10},
+    "status_chance": 1.0,
+    "self_buff": true
+  },
+  {
+    "skill_id": "judgment_blade",
+    "name": "Judgment Blade",
+    "description": "Deliver a holy judgment (200% Physical) that exposes the target.",
+    "mp_cost": 16,
+    "power_multiplier": 2.0,
+    "element": "PHYSICAL",
+    "cooldown": 2,
+    "status_effect": {"name": "Exposed", "duration": 2, "def_modifier": -5},
+    "status_chance": 1.0
+  },
+  {
+    "skill_id": "consecrated_aura",
+    "name": "Consecrated Aura",
+    "description": "Restore 20 HP and gain +5 DEF and regeneration for 3 turns.",
+    "mp_cost": 18,
+    "power_multiplier": 0.0,
+    "element": "PHYSICAL",
+    "cooldown": 3,
+    "heal_amount": 20,
+    "status_effect": {"name": "Consecrated", "duration": 3, "heal_per_turn": 8, "def_modifier": 5},
+    "status_chance": 1.0,
+    "self_buff": true
+  },
+  {
+    "skill_id": "umbral_ambush",
+    "name": "Umbral Ambush",
+    "description": "Strike from the shadows (200% Shadow) and gain +6 ATK for 2 turns.",
+    "mp_cost": 16,
+    "power_multiplier": 2.0,
+    "element": "SHADOW",
+    "cooldown": 2,
+    "status_effect": {"name": "Focused", "duration": 2, "atk_modifier": 6},
+    "status_chance": 1.0,
+    "self_buff": true
+  },
+  {
+    "skill_id": "tempest_barrage",
+    "name": "Tempest Barrage",
+    "description": "Unleash a storm of arrows (220% Lightning) with a chance to Chill.",
+    "mp_cost": 20,
+    "power_multiplier": 2.2,
+    "element": "LIGHTNING",
+    "cooldown": 3,
+    "status_effect": {"name": "Chilled", "duration": 2, "atk_modifier": -6},
+    "status_chance": 0.65
+  },
+  {
+    "skill_id": "hellfire_chain",
+    "name": "Hellfire Chain",
+    "description": "Bind a foe in hellfire (210% Fire) and Burn it for 3 turns.",
+    "mp_cost": 18,
+    "power_multiplier": 2.1,
+    "element": "FIRE",
+    "cooldown": 3,
+    "status_effect": {"name": "Burn", "duration": 3, "damage_per_turn": 9},
+    "status_chance": 1.0
+  },
+  {
+    "skill_id": "cursed_cleave",
+    "name": "Cursed Cleave",
+    "description": "Cleave with a cursed edge (200% Shadow) and lower enemy DEF.",
+    "mp_cost": 16,
+    "power_multiplier": 2.0,
+    "element": "SHADOW",
+    "cooldown": 2,
+    "status_effect": {"name": "Exposed", "duration": 2, "def_modifier": -7},
+    "status_chance": 1.0
+  },
+  {
+    "skill_id": "titan_cataclysm",
+    "name": "Titan Cataclysm",
+    "description": "Crush the target with a titanic blow (280% Physical) that exposes it.",
+    "mp_cost": 28,
+    "power_multiplier": 2.8,
+    "element": "PHYSICAL",
+    "cooldown": 4,
+    "status_effect": {"name": "Exposed", "duration": 3, "def_modifier": -8},
+    "status_chance": 1.0
+  },
+  {
+    "skill_id": "aegis_shatter",
+    "name": "Aegis Shatter",
+    "description": "Break through defenses with a crushing strike (230% Physical).",
+    "mp_cost": 23,
+    "power_multiplier": 2.3,
+    "element": "PHYSICAL",
+    "cooldown": 4,
+    "status_effect": {"name": "Exposed", "duration": 3, "def_modifier": -10},
+    "status_chance": 1.0
+  },
+  {
+    "skill_id": "astral_singularity",
+    "name": "Astral Singularity",
+    "description": "Collapse astral energy into one burst (285% Lightning) that Chills.",
+    "mp_cost": 30,
+    "power_multiplier": 2.85,
+    "element": "LIGHTNING",
+    "cooldown": 4,
+    "status_effect": {"name": "Chilled", "duration": 2, "atk_modifier": -8},
+    "status_chance": 1.0
+  },
+  {
+    "skill_id": "temporal_rift",
+    "name": "Temporal Rift",
+    "description": "Tear through time for 250% Lightning damage and slow the target's ATK.",
+    "mp_cost": 27,
+    "power_multiplier": 2.5,
+    "element": "LIGHTNING",
+    "cooldown": 4,
+    "status_effect": {"name": "Chilled", "duration": 3, "atk_modifier": -7},
+    "status_chance": 1.0
+  },
+  {
+    "skill_id": "phantom_execution",
+    "name": "Phantom Execution",
+    "description": "Execute a weakened foe with a lethal shadow strike (275% Shadow).",
+    "mp_cost": 25,
+    "power_multiplier": 2.75,
+    "element": "SHADOW",
+    "cooldown": 4,
+    "heal_amount": 20,
+    "status_effect": {"name": "Poison", "duration": 3, "damage_per_turn": 9},
+    "status_chance": 1.0
+  },
+  {
+    "skill_id": "alchemical_barrage",
+    "name": "Alchemical Barrage",
+    "description": "Detonate an alchemical volley (245% Fire) and Burn the target.",
+    "mp_cost": 24,
+    "power_multiplier": 2.45,
+    "element": "FIRE",
+    "cooldown": 3,
+    "status_effect": {"name": "Burn", "duration": 3, "damage_per_turn": 9},
+    "status_chance": 1.0
+  },
+  {
+    "skill_id": "solar_reckoning",
+    "name": "Solar Reckoning",
+    "description": "Bring down a solar verdict (265% Fire) and Burn the target.",
+    "mp_cost": 27,
+    "power_multiplier": 2.65,
+    "element": "FIRE",
+    "cooldown": 4,
+    "status_effect": {"name": "Burn", "duration": 3, "damage_per_turn": 10},
+    "status_chance": 1.0
+  },
+  {
+    "skill_id": "seraphic_bastion",
+    "name": "Seraphic Bastion",
+    "description": "Restore 50 HP and gain +12 DEF and regeneration for 3 turns.",
+    "mp_cost": 25,
+    "power_multiplier": 0.0,
+    "element": "PHYSICAL",
+    "cooldown": 4,
+    "heal_amount": 50,
+    "status_effect": {"name": "Seraphic Ward", "duration": 3, "heal_per_turn": 10, "def_modifier": 12},
+    "status_chance": 1.0,
+    "self_buff": true
+  },
+  {
+    "skill_id": "piercing_starfall",
+    "name": "Piercing Starfall",
+    "description": "Rain a star-bright arrow (280% Lightning) that exposes defenses.",
+    "mp_cost": 26,
+    "power_multiplier": 2.8,
+    "element": "LIGHTNING",
+    "cooldown": 4,
+    "status_effect": {"name": "Exposed", "duration": 2, "def_modifier": -8},
+    "status_chance": 1.0
+  },
+  {
+    "skill_id": "cataclysm_arrow",
+    "name": "Cataclysm Arrow",
+    "description": "Release a primal arrow (275% Lightning) that sears its target.",
+    "mp_cost": 28,
+    "power_multiplier": 2.75,
+    "element": "LIGHTNING",
+    "cooldown": 4,
+    "status_effect": {"name": "Burn", "duration": 3, "damage_per_turn": 8},
+    "status_chance": 1.0
+  },
+  {
+    "skill_id": "abyssal_collapse",
+    "name": "Abyssal Collapse",
+    "description": "Drag the target into an abyssal blast (280% Shadow) and Poison it.",
+    "mp_cost": 28,
+    "power_multiplier": 2.8,
+    "element": "SHADOW",
+    "cooldown": 4,
+    "status_effect": {"name": "Poison", "duration": 3, "damage_per_turn": 10},
+    "status_chance": 1.0
+  },
+  {
+    "skill_id": "soul_harvest",
+    "name": "Soul Harvest",
+    "description": "Reap a foe's essence (260% Shadow) and restore 40 HP.",
+    "mp_cost": 27,
+    "power_multiplier": 2.6,
+    "element": "SHADOW",
+    "cooldown": 4,
+    "heal_amount": 40
+  }
+]

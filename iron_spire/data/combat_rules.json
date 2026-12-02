@@ -1,0 +1,90 @@
+{
+  "element_chart": [
+    {
+      "attack": "FIRE",
+      "defense": "ICE",
+      "multiplier": 1.5
+    },
+    {
+      "attack": "ICE",
+      "defense": "LIGHTNING",
+      "multiplier": 1.5
+    },
+    {
+      "attack": "LIGHTNING",
+      "defense": "FIRE",
+      "multiplier": 1.5
+    },
+    {
+      "attack": "SHADOW",
+      "defense": "PHYSICAL",
+      "multiplier": 1.25
+    },
+    {
+      "attack": "PHYSICAL",
+      "defense": "SHADOW",
+      "multiplier": 1.25
+    },
+    {
+      "attack": "FIRE",
+      "defense": "FIRE",
+      "multiplier": 0.6
+    },
+    {
+      "attack": "ICE",
+      "defense": "ICE",
+      "multiplier": 0.6
+    },
+    {
+      "attack": "LIGHTNING",
+      "defense": "LIGHTNING",
+      "multiplier": 0.6
+    },
+    {
+      "attack": "SHADOW",
+      "defense": "SHADOW",
+      "multiplier": 0.5
+    }
+  ],
+  "elemental_combos": [
+    {
+      "attack_element": "FIRE",
+      "target_status": "Chilled",
+      "name": "Thermal Shock",
+      "bonus_mult": 0.45,
+      "consume": true,
+      "apply_status": {
+        "name": "Exposed",
+        "duration": 2,
+        "def_modifier": -6
+      },
+      "note": "Shatters frost, exposing armor (-6 DEF)!"
+    },
+    {
+      "attack_element": "LIGHTNING",
+      "target_status": "Burn",
+      "name": "Overload",
+      "bonus_mult": 0.5,
+      "consume": true,
+      "mp_refund": 10,
+      "note": "Detonates flames and surges +10 MP back to caster!"
+    },
+    {
+      "attack_element": "ICE",
+      "target_status": "Poison",
+      "name": "Cryo-Blight",
+      "bonus_mult": 0.35,
+      "consume": false,
+      "extend_poison": 2,
+      "note": "Freezes toxins in place (+2 turns Poison)!"
+    },
+    {
+      "attack_element": "SHADOW",
+      "target_status": "Poison",
+      "name": "Venom Detonation",
+      "bonus_mult": 0.55,
+      "consume": true,
+      "note": "Ruptures all active poison at once!"
+    }
+  ]
+}

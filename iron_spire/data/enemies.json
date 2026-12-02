@@ -1,0 +1,258 @@
+{
+  "mobs": [
+    {
+      "enemy_id": "scrap_hound",
+      "name": "Scrap Hound",
+      "max_hp": 48,
+      "atk": 11,
+      "defense": 4,
+      "xp_reward": 28,
+      "gold_reward": 22,
+      "element": "PHYSICAL",
+      "skills": [
+        "power_strike"
+      ],
+      "loot_table": [
+        [
+          "iron_scrap",
+          0.65
+        ],
+        [
+          "hp_potion_s",
+          0.25
+        ]
+      ]
+    },
+    {
+      "enemy_id": "cinder_wisp",
+      "name": "Cinder Wisp",
+      "max_hp": 44,
+      "atk": 13,
+      "defense": 3,
+      "xp_reward": 32,
+      "gold_reward": 26,
+      "element": "FIRE",
+      "skills": [
+        "fireball"
+      ],
+      "loot_table": [
+        [
+          "ember_core",
+          0.55
+        ],
+        [
+          "mp_potion_s",
+          0.25
+        ]
+      ]
+    },
+    {
+      "enemy_id": "rime_sentinel",
+      "name": "Rime Sentinel",
+      "max_hp": 56,
+      "atk": 12,
+      "defense": 6,
+      "xp_reward": 36,
+      "gold_reward": 30,
+      "element": "ICE",
+      "skills": [
+        "frost_lance"
+      ],
+      "loot_table": [
+        [
+          "frost_shard",
+          0.55
+        ],
+        [
+          "iron_scrap",
+          0.4
+        ]
+      ]
+    },
+    {
+      "enemy_id": "shade_prowler",
+      "name": "Shade Prowler",
+      "max_hp": 50,
+      "atk": 15,
+      "defense": 4,
+      "xp_reward": 40,
+      "gold_reward": 34,
+      "element": "SHADOW",
+      "skills": [
+        "venom_slash"
+      ],
+      "loot_table": [
+        [
+          "shadow_silk",
+          0.45
+        ],
+        [
+          "hp_potion_s",
+          0.3
+        ]
+      ]
+    },
+    {
+      "enemy_id": "volt_construct",
+      "name": "Volt Construct",
+      "max_hp": 62,
+      "atk": 14,
+      "defense": 7,
+      "xp_reward": 45,
+      "gold_reward": 38,
+      "element": "LIGHTNING",
+      "skills": [
+        "thunder_arc"
+      ],
+      "loot_table": [
+        [
+          "iron_scrap",
+          0.6
+        ],
+        [
+          "titan_alloy",
+          0.2
+        ]
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "enemy_id": "iron_warden",
+      "name": "Iron Warden",
+      "max_hp": 140,
+      "atk": 18,
+      "defense": 9,
+      "xp_reward": 95,
+      "gold_reward": 90,
+      "element": "PHYSICAL",
+      "skills": [
+        "power_strike",
+        "iron_wall"
+      ],
+      "loot_table": [
+        [
+          "iron_scrap",
+          1.0
+        ],
+        [
+          "titan_alloy",
+          0.75
+        ],
+        [
+          "hp_potion_l",
+          0.8
+        ]
+      ]
+    },
+    {
+      "enemy_id": "pyro_archon",
+      "name": "Pyro Archon",
+      "max_hp": 155,
+      "atk": 21,
+      "defense": 8,
+      "xp_reward": 120,
+      "gold_reward": 115,
+      "element": "FIRE",
+      "skills": [
+        "fireball",
+        "power_strike"
+      ],
+      "loot_table": [
+        [
+          "ember_core",
+          1.0
+        ],
+        [
+          "titan_alloy",
+          0.85
+        ],
+        [
+          "flame_brand",
+          0.35
+        ]
+      ]
+    },
+    {
+      "enemy_id": "frost_reaper",
+      "name": "Glacial Sovereign",
+      "max_hp": 170,
+      "atk": 22,
+      "defense": 10,
+      "xp_reward": 145,
+      "gold_reward": 135,
+      "element": "ICE",
+      "skills": [
+        "frost_lance",
+        "iron_wall"
+      ],
+      "loot_table": [
+        [
+          "frost_shard",
+          1.0
+        ],
+        [
+          "titan_alloy",
+          0.9
+        ],
+        [
+          "glacial_scepter",
+          0.35
+        ]
+      ]
+    },
+    {
+      "enemy_id": "void_stalker",
+      "name": "Umbral Executioner",
+      "max_hp": 185,
+      "atk": 25,
+      "defense": 11,
+      "xp_reward": 175,
+      "gold_reward": 165,
+      "element": "SHADOW",
+      "skills": [
+        "venom_slash",
+        "shadow_step"
+      ],
+      "loot_table": [
+        [
+          "shadow_silk",
+          1.0
+        ],
+        [
+          "titan_alloy",
+          1.0
+        ],
+        [
+          "night_fang",
+          0.35
+        ]
+      ]
+    },
+    {
+      "enemy_id": "spire_core",
+      "name": "Omega Spire Automaton",
+      "max_hp": 230,
+      "atk": 27,
+      "defense": 13,
+      "xp_reward": 300,
+      "gold_reward": 300,
+      "element": "LIGHTNING",
+      "skills": [
+        "thunder_arc",
+        "iron_wall",
+        "power_strike"
+      ],
+      "loot_table": [
+        [
+          "titan_alloy",
+          1.0
+        ],
+        [
+          "spire_breaker",
+          0.5
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+[
+  {
+    "recipe_id": "craft_hp_l",
+    "result_item_id": "hp_potion_l",
+    "ingredients": {
+      "hp_potion_s": 2,
+      "ember_core": 1
+    },
+    "gold_cost": 10
+  },
+  {
+    "recipe_id": "craft_elixir",
+    "result_item_id": "elixir",
+    "ingredients": {
+      "hp_potion_l": 1,
+      "mp_potion_s": 1,
+      "frost_shard": 1
+    },
+    "gold_cost": 25
+  },
+  {
+    "recipe_id": "craft_flame_brand",
+    "result_item_id": "flame_brand",
+    "ingredients": {
+      "iron_scrap": 3,
+      "ember_core": 2
+    },
+    "gold_cost": 50
+  },
+  {
+    "recipe_id": "craft_glacial_scepter",
+    "result_item_id": "glacial_scepter",
+    "ingredients": {
+      "iron_scrap": 2,
+      "frost_shard": 3
+    },
+    "gold_cost": 50
+  },
+  {
+    "recipe_id": "craft_shadow_cloak",
+    "result_item_id": "shadow_cloak",
+    "ingredients": {
+      "iron_scrap": 2,
+      "shadow_silk": 2
+    },
+    "gold_cost": 60
+  },
+  {
+    "recipe_id": "craft_night_fang",
+    "result_item_id": "night_fang",
+    "ingredients": {
+      "iron_scrap": 3,
+      "shadow_silk": 3
+    },
+    "gold_cost": 90
+  },
+  {
+    "recipe_id": "craft_aegis_plate",
+    "result_item_id": "aegis_plate",
+    "ingredients": {
+      "iron_scrap": 4,
+      "titan_alloy": 2
+    },
+    "gold_cost": 120
+  },
+  {
+    "recipe_id": "craft_spire_breaker",
+    "result_item_id": "spire_breaker",
+    "ingredients": {
+      "ember_core": 2,
+      "frost_shard": 2,
+      "titan_alloy": 3
+    },
+    "gold_cost": 200
+  }
+]

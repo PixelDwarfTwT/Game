@@ -1,0 +1,122 @@
+{
+  "warrior": {
+    "hp": 130,
+    "mp": 40,
+    "atk": 16,
+    "def": 10,
+    "crit": 0.1,
+    "growth": {"hp": 22, "mp": 5, "atk": 4, "def": 3},
+    "skills": ["power_strike", "iron_wall", "second_wind"],
+    "weapon": "rusty_blade",
+    "armor": "cloth_tunic",
+    "desc": "High HP & Defense. Excels at surviving long fights.",
+    "core_subclasses": [
+      {"id": "berserker", "name": "Berserker", "skill_id": "cleaving_whirl", "bonuses": {"atk_bonus": 6, "crit_bonus": 0.05, "low_hp_damage_pct": 0.15}},
+      {"id": "bastion", "name": "Bastion", "skill_id": "juggernaut_slam", "bonuses": {"def_bonus": 6, "hp_bonus": 30, "guard_heal_hp": 12}}
+    ],
+    "prestige_subclasses": [
+      {"id": "warlord_titan", "name": "Warlord Titan", "skill_id": "titan_cataclysm", "requirements": {"level": 5, "bosses_slain": 1, "atk": 28}},
+      {"id": "ironclad_dreadnought", "name": "Ironclad Dreadnought", "skill_id": "aegis_shatter", "requirements": {"level": 6, "bosses_slain": 2, "defense": 20, "relic_count": 1}}
+    ]
+  },
+  "mage": {
+    "hp": 95,
+    "mp": 85,
+    "atk": 18,
+    "def": 6,
+    "crit": 0.12,
+    "growth": {"hp": 12, "mp": 14, "atk": 6, "def": 1},
+    "skills": ["fireball", "frost_lance", "thunder_arc"],
+    "weapon": "apprentice_staff",
+    "armor": "cloth_tunic",
+    "desc": "Massive elemental burst damage and large mana pool.",
+    "core_subclasses": [
+      {"id": "pyromancer", "name": "Pyromancer", "skill_id": "meteor_swarm", "bonuses": {"atk_bonus": 5, "mp_bonus": 15, "combo_bonus": 0.25}},
+      {"id": "cryomancer", "name": "Cryomancer", "skill_id": "arcane_nova", "bonuses": {"mp_bonus": 25, "def_bonus": 4, "mp_on_kill": 10}}
+    ],
+    "prestige_subclasses": [
+      {"id": "astral_archmage", "name": "Astral Archmage", "skill_id": "astral_singularity", "requirements": {"level": 5, "combos_completed": 2, "max_mp": 115}},
+      {"id": "chronomancer", "name": "Chronomancer", "skill_id": "temporal_rift", "requirements": {"level": 6, "bosses_slain": 2, "shrines_used": 1, "relic_count": 1}}
+    ]
+  },
+  "rogue": {
+    "hp": 105,
+    "mp": 55,
+    "atk": 17,
+    "def": 7,
+    "crit": 0.22,
+    "growth": {"hp": 16, "mp": 8, "atk": 5, "def": 2},
+    "skills": ["venom_slash", "shadow_step", "power_strike"],
+    "weapon": "rusty_blade",
+    "armor": "cloth_tunic",
+    "desc": "High critical hit rate, poison damage, and agility.",
+    "core_subclasses": [
+      {"id": "assassin", "name": "Assassin", "skill_id": "assassinate", "bonuses": {"atk_bonus": 5, "crit_bonus": 0.1}},
+      {"id": "shadowdancer", "name": "Shadowdancer", "skill_id": "blade_flurry", "bonuses": {"atk_bonus": 4, "crit_bonus": 0.1, "lifesteal_pct": 0.08}}
+    ],
+    "prestige_subclasses": [
+      {"id": "nightblade_phantom", "name": "Nightblade Phantom", "skill_id": "phantom_execution", "requirements": {"level": 5, "crit_chance": 0.3, "enemies_slain": 8, "floor": 3}},
+      {"id": "master_artificer", "name": "Master Artificer", "skill_id": "alchemical_barrage", "requirements": {"level": 6, "bosses_slain": 2, "crafted_count": 2, "floor": 3}}
+    ]
+  },
+  "paladin": {
+    "hp": 130,
+    "mp": 40,
+    "atk": 16,
+    "def": 10,
+    "crit": 0.1,
+    "growth": {"hp": 22, "mp": 5, "atk": 4, "def": 3},
+    "skills": ["radiant_smite", "lay_on_hands", "divine_aegis"],
+    "weapon": "iron_warhammer",
+    "armor": "cloth_tunic",
+    "desc": "A steadfast champion who blends martial power with holy protection.",
+    "core_subclasses": [
+      {"id": "oath_of_vengeance", "name": "Oath of Vengeance", "skill_id": "judgment_blade", "bonuses": {"atk_bonus": 6, "crit_bonus": 0.08}},
+      {"id": "oath_of_devotion", "name": "Oath of Devotion", "skill_id": "consecrated_aura", "bonuses": {"def_bonus": 5, "hp_bonus": 30, "mp_bonus": 15, "guard_heal_hp": 10}}
+    ],
+    "prestige_subclasses": [
+      {"id": "dawnbringer_exemplar", "name": "Dawnbringer Exemplar", "skill_id": "solar_reckoning", "requirements": {"level": 5, "bosses_slain": 1, "shrines_used": 1, "shrine_tithe_paid": true}},
+      {"id": "celestial_templar", "name": "Celestial Templar", "skill_id": "seraphic_bastion", "requirements": {"level": 6, "bosses_slain": 2, "defense": 22, "relic_count": 1}}
+    ]
+  },
+  "ranger": {
+    "hp": 105,
+    "mp": 55,
+    "atk": 17,
+    "def": 7,
+    "crit": 0.22,
+    "growth": {"hp": 16, "mp": 8, "atk": 5, "def": 2},
+    "skills": ["hunters_mark", "frost_arrow", "storm_volley"],
+    "weapon": "hunters_shortbow",
+    "armor": "cloth_tunic",
+    "desc": "A precise pathfinder who controls the field with elemental arrows.",
+    "core_subclasses": [
+      {"id": "gloomstalker", "name": "Gloomstalker", "skill_id": "umbral_ambush", "bonuses": {"atk_bonus": 5, "crit_bonus": 0.19}},
+      {"id": "stormstrider", "name": "Stormstrider", "skill_id": "tempest_barrage", "bonuses": {"atk_bonus": 4, "mp_bonus": 20, "combo_bonus": 0.3}}
+    ],
+    "prestige_subclasses": [
+      {"id": "apex_deadeye", "name": "Apex Deadeye", "skill_id": "piercing_starfall", "requirements": {"level": 5, "enemies_slain": 10, "atk": 26, "floor": 3}},
+      {"id": "primal_warden", "name": "Primal Warden", "skill_id": "cataclysm_arrow", "requirements": {"level": 6, "combos_completed": 2, "bosses_slain": 2, "relic_count": 1}}
+    ]
+  },
+  "warlock": {
+    "hp": 95,
+    "mp": 85,
+    "atk": 18,
+    "def": 6,
+    "crit": 0.12,
+    "growth": {"hp": 12, "mp": 14, "atk": 6, "def": 1},
+    "skills": ["eldritch_blast", "hellish_hex", "dark_pact"],
+    "weapon": "pact_grimoire",
+    "armor": "cloth_tunic",
+    "desc": "A pactbound caster who trades safety for relentless cursed power.",
+    "core_subclasses": [
+      {"id": "fiend_pact", "name": "Fiend Pact", "skill_id": "hellfire_chain", "bonuses": {"atk_bonus": 5, "mp_bonus": 15, "lifesteal_pct": 0.1}},
+      {"id": "hexblade", "name": "Hexblade", "skill_id": "cursed_cleave", "bonuses": {"atk_bonus": 6, "def_bonus": 4, "crit_bonus": 0.08}}
+    ],
+    "prestige_subclasses": [
+      {"id": "abyssal_overlord", "name": "Abyssal Overlord", "skill_id": "abyssal_collapse", "requirements": {"level": 5, "bosses_slain": 1, "max_mp": 95, "gold_cost": 100}},
+      {"id": "soulreaver_archon", "name": "Soulreaver Archon", "skill_id": "soul_harvest", "requirements": {"level": 6, "bosses_slain": 2, "combos_completed": 2, "relic_count": 1}}
+    ]
+  }
+}

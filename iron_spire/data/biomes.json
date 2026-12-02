@@ -1,0 +1,84 @@
+[
+  {
+    "floor_number": 1,
+    "name": "The Rusted Foundry",
+    "subtitle": "Grinding gears and patrolling scrap hounds.",
+    "theme_color": "white",
+    "grid_size": 7,
+    "room_density": 0.52,
+    "favored_element": "PHYSICAL",
+    "trap_name": "Rusted Spike Snare",
+    "trap_status": null,
+    "trap_mp_drain": 0,
+    "extra_shrines": 0,
+    "extra_treasures": 0
+  },
+  {
+    "floor_number": 2,
+    "name": "Cinder Smeltery",
+    "subtitle": "Molten slag channels superheat the iron walkways.",
+    "theme_color": "red",
+    "grid_size": 7,
+    "room_density": 0.54,
+    "favored_element": "FIRE",
+    "trap_name": "Magma Vent",
+    "trap_status": {
+      "name": "Burn",
+      "duration": 2,
+      "damage_per_turn": 5
+    },
+    "trap_mp_drain": 0,
+    "extra_shrines": 0,
+    "extra_treasures": 1
+  },
+  {
+    "floor_number": 3,
+    "name": "Cryo-Turbine Vaults",
+    "subtitle": "Sub-zero coolant pipes hum beneath crystalline frost.",
+    "theme_color": "cyan",
+    "grid_size": 7,
+    "room_density": 0.55,
+    "favored_element": "ICE",
+    "trap_name": "Cryo Exhaust Grate",
+    "trap_status": {
+      "name": "Chilled",
+      "duration": 2,
+      "atk_modifier": -4
+    },
+    "trap_mp_drain": 0,
+    "extra_shrines": 1,
+    "extra_treasures": 0
+  },
+  {
+    "floor_number": 4,
+    "name": "Umbral Sanctum",
+    "subtitle": "Lightless halls where shadow constructs stalk intruders.",
+    "theme_color": "magenta",
+    "grid_size": 8,
+    "room_density": 0.52,
+    "favored_element": "SHADOW",
+    "trap_name": "Null-Mana Rune",
+    "trap_status": null,
+    "trap_mp_drain": 12,
+    "extra_shrines": 0,
+    "extra_treasures": 1
+  },
+  {
+    "floor_number": 5,
+    "name": "The Omega Core",
+    "subtitle": "Arc-lightning conduits feed the Spire's sovereign engine.",
+    "theme_color": "yellow",
+    "grid_size": 8,
+    "room_density": 0.55,
+    "favored_element": "LIGHTNING",
+    "trap_name": "High-Voltage Arc Pylon",
+    "trap_status": {
+      "name": "Exposed",
+      "duration": 2,
+      "def_modifier": -5
+    },
+    "trap_mp_drain": 0,
+    "extra_shrines": 1,
+    "extra_treasures": 0
+  }
+]

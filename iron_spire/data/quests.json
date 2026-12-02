@@ -1,0 +1,35 @@
+[
+  {
+    "quest_id": "q_first_blood",
+    "title": "Spire Initiation",
+    "description": "Defeat 3 enemies anywhere inside the Iron Spire.",
+    "target_type": "kill",
+    "target_key": "*",
+    "goal": 3,
+    "reward_gold": 80,
+    "reward_xp": 70,
+    "reward_item_id": "hp_potion_l"
+  },
+  {
+    "quest_id": "q_descend_deep",
+    "title": "Into the Furnace",
+    "description": "Reach Floor 3 of the Iron Spire.",
+    "target_type": "floor",
+    "target_key": "3",
+    "goal": 1,
+    "reward_gold": 140,
+    "reward_xp": 120,
+    "reward_item_id": "arcane_ring"
+  },
+  {
+    "quest_id": "q_slay_guardians",
+    "title": "Breaker of Wardens",
+    "description": "Defeat 2 Floor Bosses.",
+    "target_type": "boss",
+    "target_key": "*",
+    "goal": 2,
+    "reward_gold": 250,
+    "reward_xp": 220,
+    "reward_item_id": "titan_alloy"
+  }
+]

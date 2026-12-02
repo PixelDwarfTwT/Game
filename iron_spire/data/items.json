@@ -1,0 +1,251 @@
+[
+  {
+    "item_id": "hp_potion_s",
+    "name": "Small Health Potion",
+    "item_type": "CONSUMABLE",
+    "rarity": "COMMON",
+    "price": 25,
+    "description": "Restores 40 HP.",
+    "heal_hp": 40
+  },
+  {
+    "item_id": "hp_potion_l",
+    "name": "Greater Health Potion",
+    "item_type": "CONSUMABLE",
+    "rarity": "UNCOMMON",
+    "price": 65,
+    "description": "Restores 100 HP.",
+    "heal_hp": 100
+  },
+  {
+    "item_id": "mp_potion_s",
+    "name": "Mana Tonic",
+    "item_type": "CONSUMABLE",
+    "rarity": "COMMON",
+    "price": 30,
+    "description": "Restores 35 MP.",
+    "heal_mp": 35
+  },
+  {
+    "item_id": "elixir",
+    "name": "Spire Elixir",
+    "item_type": "CONSUMABLE",
+    "rarity": "RARE",
+    "price": 140,
+    "description": "Restores 120 HP and 60 MP.",
+    "heal_hp": 120,
+    "heal_mp": 60
+  },
+  {
+    "item_id": "iron_scrap",
+    "name": "Iron Scrap",
+    "item_type": "MATERIAL",
+    "rarity": "COMMON",
+    "price": 12,
+    "description": "Salvaged metal from spire automatons."
+  },
+  {
+    "item_id": "ember_core",
+    "name": "Ember Core",
+    "item_type": "MATERIAL",
+    "rarity": "UNCOMMON",
+    "price": 35,
+    "description": "Warm crystal humming with fire essence."
+  },
+  {
+    "item_id": "frost_shard",
+    "name": "Frost Shard",
+    "item_type": "MATERIAL",
+    "rarity": "UNCOMMON",
+    "price": 35,
+    "description": "A sliver of eternal ice that never melts."
+  },
+  {
+    "item_id": "shadow_silk",
+    "name": "Shadow Silk",
+    "item_type": "MATERIAL",
+    "rarity": "RARE",
+    "price": 55,
+    "description": "Woven darkness prized by assassins and mages."
+  },
+  {
+    "item_id": "titan_alloy",
+    "name": "Titan Alloy",
+    "item_type": "MATERIAL",
+    "rarity": "EPIC",
+    "price": 90,
+    "description": "Forged in the deepest furnace of the Iron Spire."
+  },
+  {
+    "item_id": "rusty_blade",
+    "name": "Rusty Shortsword",
+    "item_type": "WEAPON",
+    "rarity": "COMMON",
+    "price": 35,
+    "description": "Chipped but dependable.",
+    "atk_bonus": 5
+  },
+  {
+    "item_id": "apprentice_staff",
+    "name": "Apprentice Staff",
+    "item_type": "WEAPON",
+    "rarity": "COMMON",
+    "price": 35,
+    "description": "Channels basic elemental mana.",
+    "atk_bonus": 4,
+    "mp_bonus": 15
+  },
+  {
+    "item_id": "iron_warhammer",
+    "name": "Iron Warhammer",
+    "item_type": "WEAPON",
+    "rarity": "COMMON",
+    "price": 35,
+    "description": "A sturdy hammer made for sworn defenders.",
+    "atk_bonus": 5
+  },
+  {
+    "item_id": "hunters_shortbow",
+    "name": "Hunter's Shortbow",
+    "item_type": "WEAPON",
+    "rarity": "COMMON",
+    "price": 35,
+    "description": "A compact bow built for quick, accurate shots.",
+    "atk_bonus": 5
+  },
+  {
+    "item_id": "pact_grimoire",
+    "name": "Pact Grimoire",
+    "item_type": "WEAPON",
+    "rarity": "COMMON",
+    "price": 35,
+    "description": "A weathered tome that channels a patron's power.",
+    "atk_bonus": 4,
+    "mp_bonus": 15
+  },
+  {
+    "item_id": "steel_longsword",
+    "name": "Steel Longsword",
+    "item_type": "WEAPON",
+    "rarity": "UNCOMMON",
+    "price": 110,
+    "description": "Balanced steel forged for spire knights.",
+    "atk_bonus": 12,
+    "crit_bonus": 0.05
+  },
+  {
+    "item_id": "flame_brand",
+    "name": "Flamebrand",
+    "item_type": "WEAPON",
+    "rarity": "RARE",
+    "price": 220,
+    "description": "A scorching blade infused with ember cores.",
+    "atk_bonus": 19,
+    "crit_bonus": 0.08,
+    "element": "FIRE"
+  },
+  {
+    "item_id": "glacial_scepter",
+    "name": "Glacial Scepter",
+    "item_type": "WEAPON",
+    "rarity": "RARE",
+    "price": 220,
+    "description": "Amplifies arcane flow with bitter cold.",
+    "atk_bonus": 16,
+    "mp_bonus": 35,
+    "element": "ICE"
+  },
+  {
+    "item_id": "night_fang",
+    "name": "Nightfang Dagger",
+    "item_type": "WEAPON",
+    "rarity": "EPIC",
+    "price": 340,
+    "description": "Strikes vital points from the shadows.",
+    "atk_bonus": 24,
+    "crit_bonus": 0.18,
+    "element": "SHADOW"
+  },
+  {
+    "item_id": "spire_breaker",
+    "name": "Spirebreaker Greatsword",
+    "item_type": "WEAPON",
+    "rarity": "LEGENDARY",
+    "price": 550,
+    "description": "A colossal weapon forged from Titan Alloy.",
+    "atk_bonus": 36,
+    "hp_bonus": 30,
+    "crit_bonus": 0.12,
+    "element": "LIGHTNING"
+  },
+  {
+    "item_id": "cloth_tunic",
+    "name": "Traveler Tunic",
+    "item_type": "ARMOR",
+    "rarity": "COMMON",
+    "price": 30,
+    "description": "Light cloth offering minimal defense.",
+    "def_bonus": 3,
+    "hp_bonus": 10
+  },
+  {
+    "item_id": "chain_hauberk",
+    "name": "Chain Hauberk",
+    "item_type": "ARMOR",
+    "rarity": "UNCOMMON",
+    "price": 105,
+    "description": "Interlocking iron rings.",
+    "def_bonus": 8,
+    "hp_bonus": 25
+  },
+  {
+    "item_id": "shadow_cloak",
+    "name": "Shadowweave Cloak",
+    "item_type": "ARMOR",
+    "rarity": "RARE",
+    "price": 215,
+    "description": "Light cloak that sharpens reflexes.",
+    "def_bonus": 12,
+    "hp_bonus": 35,
+    "crit_bonus": 0.07
+  },
+  {
+    "item_id": "aegis_plate",
+    "name": "Aegis Titan Plate",
+    "item_type": "ARMOR",
+    "rarity": "EPIC",
+    "price": 380,
+    "description": "Heavy armor reinforced with Titan Alloy.",
+    "def_bonus": 22,
+    "hp_bonus": 70
+  },
+  {
+    "item_id": "lucky_charm",
+    "name": "Lucky Coin",
+    "item_type": "ACCESSORY",
+    "rarity": "UNCOMMON",
+    "price": 90,
+    "description": "Slightly improves critical hit chance.",
+    "crit_bonus": 0.1
+  },
+  {
+    "item_id": "arcane_ring",
+    "name": "Ring of Clarity",
+    "item_type": "ACCESSORY",
+    "rarity": "RARE",
+    "price": 180,
+    "description": "Expands mana pool and bolsters attack.",
+    "atk_bonus": 5,
+    "mp_bonus": 30
+  },
+  {
+    "item_id": "heart_amulet",
+    "name": "Crimson Heart Amulet",
+    "item_type": "ACCESSORY",
+    "rarity": "EPIC",
+    "price": 300,
+    "description": "Grants tremendous vitality.",
+    "hp_bonus": 80,
+    "def_bonus": 6
+  }
+]
