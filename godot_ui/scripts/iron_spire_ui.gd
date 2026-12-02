@@ -249,7 +249,7 @@ func _add_action_row(actions: Array) -> void:
 		var button := Button.new()
 		button.text = "%s\n%s" % [str(entry[0]), str(entry[1])]
 		button.custom_minimum_size = Vector2(115, 54)
-	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.focus_mode = Control.FOCUS_ALL
 		var action_id := StringName(entry[2])
 		if action_id == &"combat_skills":
